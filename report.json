@@ -1,0 +1,171 @@
+{
+  "target": "https://www.bancobmg.com.br/",
+  "scan_date": "2025-10-21T17:19:24.476514",
+  "vulnerabilities": [
+    {
+      "severity": "HIGH",
+      "category": "Security Headers",
+      "title": "Missing HSTS Header",
+      "description": "Site does not enforce HTTPS via HSTS",
+      "remediation": "Add: Strict-Transport-Security: max-age=31536000; includeSubDomains; preload"
+    },
+    {
+      "severity": "HIGH",
+      "category": "Security Headers",
+      "title": "Missing CSP Header",
+      "description": "No Content Security Policy to prevent XSS",
+      "remediation": "Implement strict CSP policy to mitigate XSS attacks"
+    },
+    {
+      "severity": "HIGH",
+      "category": "Security Headers",
+      "title": "Missing X-Frame-Options",
+      "description": "Site vulnerable to clickjacking attacks",
+      "remediation": "Add: X-Frame-Options: DENY or SAMEORIGIN"
+    },
+    {
+      "severity": "MEDIUM",
+      "category": "Security Headers",
+      "title": "Missing X-Content-Type-Options",
+      "description": "Browser may MIME-sniff responses",
+      "remediation": "Add: X-Content-Type-Options: nosniff"
+    },
+    {
+      "severity": "MEDIUM",
+      "category": "Security Headers",
+      "title": "Missing Referrer-Policy",
+      "description": "Referrer information may leak",
+      "remediation": "Add: Referrer-Policy: strict-origin-when-cross-origin"
+    },
+    {
+      "severity": "MEDIUM",
+      "category": "CORS Misconfiguration",
+      "title": "Permissive CORS Policy",
+      "description": "Wildcard origin allows any site to make requests",
+      "remediation": "Restrict CORS to specific trusted origins"
+    },
+    {
+      "severity": "LOW",
+      "category": "Security Headers",
+      "title": "Missing Permissions-Policy",
+      "description": "No control over browser features",
+      "remediation": "Add Permissions-Policy to control browser features"
+    },
+    {
+      "severity": "LOW",
+      "category": "Information Disclosure",
+      "title": "Server Information Disclosure: Server",
+      "description": "Header \"Server: AkamaiGHost\" reveals server information",
+      "remediation": "Remove or obfuscate the Server header"
+    }
+  ],
+  "findings": {
+    "ssl_analysis": {
+      "protocol": "TLSv1.3",
+      "cipher_suite": "TLS_AES_256_GCM_SHA384",
+      "cipher_bits": 256,
+      "certificate": {
+        "subject": {
+          "jurisdictionCountryName": "BR",
+          "businessCategory": "Private Organization",
+          "serialNumber": "61.186.680/0001-74",
+          "countryName": "BR",
+          "stateOrProvinceName": "Sao Paulo",
+          "localityName": "Sao Paulo",
+          "organizationName": "Banco BMG S.A.",
+          "commonName": "www.bancobmg.com.br"
+        },
+        "issuer": {
+          "countryName": "US",
+          "organizationName": "DigiCert Inc",
+          "commonName": "DigiCert Global G3 TLS ECC SHA384 2020 CA1"
+        },
+        "version": 3,
+        "serialNumber": "02A568EF4A44F2B2C708790B545377FD",
+        "notBefore": "May 28 00:00:00 2025 GMT",
+        "notAfter": "May  2 23:59:59 2026 GMT"
+      }
+    },
+    "security_headers": {
+      "headers": {
+        "Server": "AkamaiGHost",
+        "Mime-Version": "1.0",
+        "Content-Length": "609",
+        "Cache-control": "no-cache, no-store, must-revalidate",
+        "Pragma": "no-cache",
+        "Expires": "0",
+        "Content-Type": "text/html",
+        "Date": "Tue, 21 Oct 2025 17:19:24 GMT",
+        "Connection": "keep-alive",
+        "Access-Control-Max-Age": "86400",
+        "Access-Control-Allow-Credentials": "false",
+        "Access-Control-Allow-Headers": "*",
+        "Access-Control-Allow-Methods": "GET,POST",
+        "Access-Control-Allow-Origin": "*",
+        "Server-Timing": "ak_p; desc=\"1761067164723_390227863_1024968632_14_7940_50_59_-\";dur=1"
+      },
+      "status_code": 403
+    },
+    "cookie_security": {
+      "cookies": [],
+      "cookie_count": 0,
+      "note": "No cookies set in initial response"
+    },
+    "cors_analysis": {
+      "cors_headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Credentials": "false",
+        "Access-Control-Allow-Methods": "GET,POST",
+        "Access-Control-Allow-Headers": "*"
+      }
+    },
+    "http_methods": {
+      "allowed_methods": "",
+      "status_code": 403,
+      "trace_test": 403
+    },
+    "technology_detection": {
+      "technologies": [
+        {
+          "name": "AkamaiGHost",
+          "category": "Web Server"
+        }
+      ]
+    },
+    "port_scan": {
+      "open_ports": [
+        80,
+        443
+      ],
+      "scanned_ports": [
+        21,
+        22,
+        23,
+        25,
+        80,
+        443,
+        3306,
+        3389,
+        5432,
+        8080,
+        8443
+      ]
+    },
+    "robots_txt": {
+      "status": "Not found"
+    },
+    "sitemap": {
+      "status_code": 403,
+      "status": "Not found"
+    }
+  },
+  "risk_score": 37,
+  "severity_summary": {
+    "CRITICAL": 0,
+    "HIGH": 3,
+    "MEDIUM": 3,
+    "LOW": 2,
+    "INFO": 0
+  },
+  "risk_rating": "HIGH"
+}
